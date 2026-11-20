@@ -63,16 +63,6 @@ git clone https://github.com/parvatijagadeesh/Citypulse.git
 🎯 Project Objective
 
 To develop a web-based smart city management platform that offers an engaging and accessible digital experience while exploring the potential of technology in urban environments.
-📸 Screenshots
-
-CityPulse Dashboard
-![CityPulse Dashboard](screenshots/citypulse-dashboard.png)
-
-City Explorer & City Comparison
-![City Explorer](screenshots/city-explorer.png)
-
-City Services & Citizen Reporting
-![City Services](screenshots/city-services.png)
 
 
 👩‍💻 Developer
