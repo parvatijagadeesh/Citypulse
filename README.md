@@ -1,2 +1,2 @@
-# Citypulse
-Smart city management System
+# cityPulse
+CityPulse – Smart City Management System

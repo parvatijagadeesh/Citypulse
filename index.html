@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a32">
+<title>CityPulse — Smart City Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home"><span class="brand-mark">C</span><span>city<span class="brand-accent">pulse</span><small>SMART CITY INTELLIGENCE</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav>
+    <a class="nav-link active" href="#home">◫ <span>Overview</span></a>
+    <a class="nav-link" href="#environment">◉ <span>Environment</span></a>
+    <a class="nav-link" href="#map-section">⌖ <span>City map</span></a>
+    <a class="nav-link" href="#compare">⇄ <span>Compare cities</span></a>
+    <a class="nav-link" href="#citizen">＋ <span>Citizen reports</span></a>
+  </nav>
+  <div class="sidebar-bottom"><div class="side-tip"><b>Better cities start here.</b><p>Understand your environment. Make informed decisions.</p></div><small>ACADEMIC PROJECT · CITYPULSE</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button id="menuBtn" class="icon-btn mobile-menu" aria-label="Open menu">☰</button><div class="crumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="live-indicator"><i></i> DATA CONNECTED</span><button id="themeBtn" class="icon-btn" title="Toggle dark mode">◐</button><div class="user-badge">CP</div></div></header>
+<div class="content" id="home">
+<section class="welcome"><div><div class="eyebrow">YOUR CITY, AT A GLANCE</div><h1>See your city <em>clearly.</em></h1><p>Live environmental intelligence and citizen-focused services.</p></div><div class="date-chip" id="dateNow">Loading date…</div></section>
+<section class="city-search panel">
+  <div class="pin-icon">⌖</div><div class="selected-city"><small>SELECTED CITY</small><b id="cityTitle">Bengaluru, India</b><span id="coordinates">12.9716° N · 77.5946° E</span></div>
+  <form id="cityForm"><input id="cityInput" value="Bengaluru" placeholder="Search an Indian city…" aria-label="Search city"><button type="submit">Explore city ↗</button></form>
+  <button id="locateBtn" class="outline-btn" type="button">◎ My location</button>
+</section>
+<section class="section-head"><div><h2>City snapshot</h2><p>Current conditions for your selected location</p></div><div class="refresh-meta"><span id="updatedAt">Waiting for data</span><button id="refreshBtn" class="text-btn">↻ Refresh</button></div></section>
+<section class="metrics">
+  <article class="weather-feature"><div class="card-top"><span>CURRENT WEATHER</span><span id="weatherGlyph" class="weather-glyph">☀</span></div><div class="temperature"><strong id="temp">--°</strong><div><b id="weatherText">Loading…</b><small>Feels like <span id="feels">--</span>°C</small></div></div><div class="weather-foot"><span>Humidity <b id="humidity">--%</b></span><span>Wind <b id="wind">-- km/h</b></span></div></article>
+  <article class="metric-card"><div class="metric-icon violet">◉</div><small>US AIR QUALITY INDEX</small><strong id="aqi">--</strong><p id="aqiLabel">Awaiting air-quality data</p><span class="data-source">Open-Meteo · modelled</span></article>
+  <article class="metric-card"><div class="metric-icon amber">◌</div><small>PM2.5 PARTICLES</small><strong id="pm25">-- <i>µg/m³</i></strong><p>Fine particulate matter</p><span class="data-source">Open-Meteo · modelled</span></article>
+  <article class="metric-card"><div class="metric-icon blue">◌</div><small>PM10 PARTICLES</small><strong id="pm10">-- <i>µg/m³</i></strong><p>Coarse particulate matter</p><span class="data-source">Open-Meteo · modelled</span></article>
+</section>
+<section class="two-col" id="environment">
+  <article class="panel"><div class="panel-heading"><div><h2>5-day forecast</h2><p>Weather outlook for the selected city</p></div><span class="panel-symbol">☼</span></div><div id="forecast" class="forecast"><div class="loading">Loading forecast…</div></div><div class="source-note">Source: Open-Meteo Forecast API. Forecasts are model estimates.</div></article>
+  <article class="panel"><div class="panel-heading"><div><h2>Pollutant overview</h2><p>Current atmospheric pollutant estimates</p></div><span class="panel-symbol">◉</span></div><div class="pollutants"><div><span>Ozone (O₃)</span><b id="ozone">--</b></div><div><span>Nitrogen dioxide (NO₂)</span><b id="no2">--</b></div><div><span>Carbon monoxide (CO)</span><b id="co">--</b></div><div><span>Sulphur dioxide (SO₂)</span><b id="so2">--</b></div></div><div class="source-note">Values are modelled estimates, not certified local monitoring-station readings.</div></article>
+</section>
+<section class="two-col">
+  <article class="panel score-panel"><div class="panel-heading"><div><h2>City health score</h2><p>An indicative environmental score, not an official rating</p></div><span class="panel-symbol">✦</span></div><div class="score-wrap"><div class="score-ring" id="scoreRing"><div><strong id="healthScore">--</strong><small>OUT OF 100</small></div></div><div class="score-copy"><b id="scoreLabel">Calculating city health…</b><p id="scoreExplanation">The score uses available air-quality and weather indicators.</p><span class="score-note">Method: AQI-based estimate with weather context.</span></div></div></article>
+  <article class="panel"><div class="panel-heading"><div><h2>Smart alerts</h2><p>Conditions detected from current API data</p></div><span class="panel-symbol">♢</span></div><div id="alerts" class="alerts"><div class="loading">Checking conditions…</div></div></article>
+</section>
+<section class="panel" id="map-section"><div class="panel-heading"><div><h2>Explore the city</h2><p>Interactive map centred on your selected location</p></div><span class="map-tag">OPENSTREETMAP</span></div><div id="map"></div><div class="source-note">Map tiles © OpenStreetMap contributors.</div></section>
+<section class="two-col" id="compare">
+  <article class="panel"><div class="panel-heading"><div><h2>Compare cities</h2><p>Compare live environmental conditions between two Indian cities</p></div><span class="panel-symbol">⇄</span></div><form id="compareForm" class="compare-form"><input id="cityA" value="Bengaluru" aria-label="First city"><input id="cityB" value="Mangaluru" aria-label="Second city"><button type="submit">Compare</button></form><div id="comparison" class="comparison"><p class="empty-state">Choose two cities and compare their latest available conditions.</p></div></article>
+  <article class="panel"><div class="panel-heading"><div><h2>Smart recommendations</h2><p>Practical suggestions based on available conditions</p></div><span class="panel-symbol">✧</span></div><div id="recommendations" class="recommendations"><p class="empty-state">Recommendations will appear after data loads.</p></div></article>
+</section>
+<section class="two-col">
+  <article class="panel"><div class="panel-heading"><div><h2>Traffic & mobility</h2><p>Open a map provider for current route conditions</p></div><span class="panel-symbol">↗</span></div><p class="body-copy">Live congestion and incident feeds require a dedicated traffic provider. CityPulse does not invent traffic readings.</p><a id="trafficLink" class="action-link" target="_blank" rel="noopener">View traffic map ↗</a></article>
+  <article class="panel"><div class="panel-heading"><div><h2>Emergency contacts</h2><p>India-wide emergency numbers</p></div><span class="panel-symbol">☎</span></div><div class="contact-row"><span>National emergency response</span><a href="tel:112">112</a></div><div class="contact-row"><span>Ambulance</span><a href="tel:108">108</a></div><div class="contact-row"><span>Fire services</span><a href="tel:101">101</a></div><div class="source-note">Use official local authority information to verify service availability.</div></article>
+</section>
+<section class="panel" id="citizen"><div class="panel-heading"><div><h2>Citizen issue reporting</h2><p>Record a local civic issue for demonstration and tracking</p></div><span class="map-tag">CITIZEN VOICE</span></div>
+<form id="reportForm" class="report-form">
+<label>Issue category<select id="category" required><option value="">Select category</option><option>Road damage / pothole</option><option>Water leakage</option><option>Streetlight issue</option><option>Waste accumulation</option><option>Drainage problem</option><option>Other</option></select></label>
+<label>Area / landmark<input id="area" required maxlength="100" placeholder="Enter area or landmark"></label>
+<label class="full">Description<textarea id="description" rows="3" required maxlength="500" placeholder="Describe the issue clearly…"></textarea></label>
+<div class="form-footer"><small>Prototype mode: reports are saved in this browser only; they are not sent to a municipality.</small><button type="submit">Save civic report ↗</button></div>
+</form>
+<div class="reports-header"><b>Saved reports</b><div><button id="exportBtn" class="text-btn">Export CSV</button><button id="clearBtn" class="text-btn danger">Clear all</button></div></div><div id="reportsList" class="reports-list"><p class="empty-state">No reports saved yet.</p></div>
+</section>
+<footer><b>city<span>pulse</span></b><span>Smart City Management System · Academic prototype</span><span>Public data: Open-Meteo · OpenStreetMap</span></footer>
+</div>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body></html>
